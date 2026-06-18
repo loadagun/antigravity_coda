@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coda - Concert & Ticket Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Use Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header style="-webkit-app-region: drag;">
+    <div class="logo">✱ CODA</div>
+    <nav style="-webkit-app-region: no-drag;">
+      <button id="nav-home" class="active">공연 홈</button>
+      <button id="nav-tickets">마이 티켓</button>
+      <button id="nav-calendar">캘린더</button>
+    </nav>
+  </header>
+
+  <main style="-webkit-app-region: no-drag;">
+    <!-- Home Tab -->
+    <section id="tab-home" class="tab-content active">
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="아티스트명, 공연명, 장소 검색...">
+      </div>
+      <div id="concert-list" class="concert-grid">
+        <!-- Concert cards injected here -->
+      </div>
+    </section>
+
+    <!-- Tickets Tab -->
+    <section id="tab-tickets" class="tab-content">
+      <div class="ticket-tabs">
+        <button class="ticket-tab active" data-filter="reserved">예매완료</button>
+        <button class="ticket-tab" data-filter="wishlist">위시리스트</button>
+        <button class="ticket-tab" data-filter="past">종료된 공연</button>
+      </div>
+      <div id="tickets-list" class="tickets-container">
+        <!-- Ticket cards injected here -->
+      </div>
+    </section>
+
+    <!-- Calendar Tab -->
+    <section id="tab-calendar" class="tab-content">
+      <div class="calendar-container">
+        <div class="calendar-header">
+          <button id="cal-prev">&lt; 이전 달</button>
+          <h2 id="cal-month-year">2026년 6월</h2>
+          <button id="cal-next">다음 달 &gt;</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- Calendar injected here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="close-modal">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
