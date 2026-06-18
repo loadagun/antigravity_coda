@@ -5,7 +5,7 @@ try {
   console.log('Running in browser, falling back to localStorage')
 }
 
-const ASSETS_DIR = './assets/'
+const ASSETS_DIR = './'
 
 const MOCK_DATA = {
   concerts: [
